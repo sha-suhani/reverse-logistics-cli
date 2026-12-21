@@ -1,0 +1,7 @@
+# Build artifacts
+bin/
+*.o
+
+# OS / editor files
+.DS_Store
+tempCodeRunnerFile

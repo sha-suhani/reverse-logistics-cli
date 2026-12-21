@@ -1,0 +1,21 @@
+CustomerId,Name,Email-Id,lat,lon
+1,Arjun Verma,arjun.verma@example.com,9000000001,14.123456,76.456789
+2,Meera Nair,meera.nair@example.com,9000000002,12.987654,85.321098
+3,Dev Kapoor,dev.kapoor@example.com,9000000003,35.765432,68.901234
+4,Sana Iyer,sana.iyer@example.com,9000000004,22.543210,77.654321
+5,Rohan Sharma,rohan.sharma@example.com,9876543210,35.210987,76.543210
+6,Priya Patel,priya.patel@example.com,9123456789,24.987654,83.210987
+7,Akshay Kumar,akshay.kumar@example.com,9812345678,13.765432,93.876543
+8,Riya Singh,riya.singh@example.com,9356124578,22.321098,76.765432
+9,Kunal Jain,kunal.jain@example.com,9712345698,21.098765,83.543210
+10,Aarav Gupta,aarav.gupta@example.com,9567843210,9.987654,91.876543
+11,Ishita Reddy,ishita.reddy@example.com,9845632109,14.765432,71.098765
+12,Siddharth Mehta,siddharth.mehta@example.com,9623547890,14.321098,87.654321
+13,Nalina Rao,nalina.rao@example.com,9432109876,30.098765,74.321098
+14,Vivek Desai,vivek.desai@example.com,9654321098,16.543210,88.765432
+15,Kiara Joshi,kiara.joshi@example.com,9878901234,16.210987,74.098765
+16,Aditya Saxena,aditya.saxena@example.com,9912345678,24.765432,78.654321
+17,Tanvi Choudhary,tanvi.choudhary@example.com,9356123409,8.321098,81.987654
+18,Raghav Malhotra,raghav.malhotra@example.com,9810987654,14.098765,74.321098
+19,Anushka Sen,anushka.sen@example.com,9123987654,34.987654,71.765432
+20,Shreyas Kelkar,shreyas.kelkar@example.com,9656789012,35.210987,93.654321
