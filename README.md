@@ -38,6 +38,46 @@ To remove build files:
 make clean
 ```
 
+## Usage
+
+| Option | What it does | Input |
+|---|---|---|
+| 1. List Products | Shows all products with price, stock and warehouse | – |
+| 2. List Customers | Shows all customers with their location | – |
+| 3. List Warehouses | Shows all warehouses with capacity and cost per unit | – |
+| 4. Find Best Warehouse | Finds the best warehouse for a customer using Dijkstra's algorithm, weighing Haversine distance and warehouse cost per unit | Customer ID (1–20) |
+| 5. Classify Return | Recommends what to do with a returned product | Return reason, and condition if defective |
+| 6. Predict Resale Price | Estimates resale value with K-means clustering | Original price and condition score (0.0–1.0) |
+| 7. Exit | Quits the program | – |
+
+**Return classification rules** (input is case-sensitive):
+
+| Return reason | Condition | Recommended action |
+|---|---|---|
+| `Defective` | `Damaged` | Refurbish |
+| `Defective` | `Broken` | Recycle |
+| `Defective` | anything else | Refurbish |
+| `Minor Issue` | – | Resell at Discount |
+| `Customer Remorse` | – | Resell at Original Price |
+| anything else | – | Manual Inspection Required |
+
+### Example
+
+```
+Enter your choice: 4
+Enter Customer ID: 3
+Best Warehouse using Dijkstra's Algorithm:
+ID: 1 | Name: Warehouse A | Location: Delhi
+
+Enter your choice: 6
+Enter the product's original price: 10000
+Enter the product's condition score (0.0 to 1.0): 0.7
+Predicted Resale Price using K-means Clustering: ₹7266.67
+```
+
+Invalid input (letters instead of numbers, out-of-range scores) is rejected with a message
+instead of crashing.
+
 ## Sample Interface
 
 ```

@@ -23,15 +23,15 @@ const char* classifyReturn(const char* returnReason, const char* condition)
 
 void processReturnClassification() 
 {
-    char returnReason[50];
+    char returnReason[50] = "";
     char condition[50] = ""; 
     printf("Enter return reason (e.g., Defective, Minor Issue, Customer Remorse): ");
-    fgets(returnReason, sizeof(returnReason), stdin);
+    if (fgets(returnReason, sizeof(returnReason), stdin) == NULL) return;
     returnReason[strcspn(returnReason, "\n")] = '\0'; 
 
     if (strcmp(returnReason, "Defective") == 0) {
         printf("Enter product condition (e.g., Damaged, Broken): ");
-        fgets(condition, sizeof(condition), stdin);
+        if (fgets(condition, sizeof(condition), stdin) == NULL) return;
         condition[strcspn(condition, "\n")] = '\0';
     }
 

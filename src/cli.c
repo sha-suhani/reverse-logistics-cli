@@ -21,18 +21,58 @@ void displayMenu() {
     printf("7. Exit\n");
 }
 
-void processResalePredictionKMeans() 
+/* Reads one line of input. Returns 0 if input has ended (EOF). */
+static int readLine(char *buf, size_t size)
+{
+    if (fgets(buf, (int)size, stdin) == NULL) {
+        return 0;
+    }
+    buf[strcspn(buf, "\n")] = '\0';
+    return 1;
+}
+
+/* Prompts until a valid integer is entered. Returns 0 on EOF. */
+static int readInt(const char *prompt, int *out)
+{
+    char line[64];
+    char extra;
+    while (1) {
+        printf("%s", prompt);
+        if (!readLine(line, sizeof(line))) return 0;
+        if (sscanf(line, " %d %c", out, &extra) == 1) return 1;
+        printf("Please enter a whole number.\n");
+    }
+}
+
+/* Prompts until a valid number is entered. Returns 0 on EOF. */
+static int readFloat(const char *prompt, float *out)
+{
+    char line[64];
+    char extra;
+    while (1) {
+        printf("%s", prompt);
+        if (!readLine(line, sizeof(line))) return 0;
+        if (sscanf(line, " %f %c", out, &extra) == 1) return 1;
+        printf("Please enter a number.\n");
+    }
+}
+
+void processResalePredictionKMeans()
 {
     float originalPrice;
     float conditionScore;
-    
-    printf("Enter the product's original price: ");
-    scanf("%f", &originalPrice);
-    getchar(); 
 
-    printf("Enter the product's condition score (0.0 to 1.0): ");
-    scanf("%f", &conditionScore);
-    getchar();
+    if (!readFloat("Enter the product's original price: ", &originalPrice)) return;
+    if (originalPrice < 0) {
+        printf("Price cannot be negative.\n");
+        return;
+    }
+
+    if (!readFloat("Enter the product's condition score (0.0 to 1.0): ", &conditionScore)) return;
+    if (conditionScore < 0.0f || conditionScore > 1.0f) {
+        printf("Condition score must be between 0.0 and 1.0.\n");
+        return;
+    }
 
     float resalePrice = predictResalePriceKMeans(originalPrice, conditionScore);
     printf("Predicted Resale Price using K-means Clustering: ₹%.2f\n", resalePrice);
@@ -43,9 +83,10 @@ void processMenu(Product products[], int productCount, Customer customers[], int
     int choice;
     do {
         displayMenu();
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
-        getchar(); 
+        if (!readInt("Enter your choice: ", &choice)) {
+            printf("\nExiting...\n");
+            break;
+        }
 
         switch(choice) {
             case 1:
@@ -60,8 +101,7 @@ void processMenu(Product products[], int productCount, Customer customers[], int
 
             case 4: {
                 int customerId;
-                printf("Enter Customer ID: ");
-                scanf("%d", &customerId);
+                if (!readInt("Enter Customer ID: ", &customerId)) break;
 
                 int found = 0;
                 double lat = 0.0, lon = 0.0;
